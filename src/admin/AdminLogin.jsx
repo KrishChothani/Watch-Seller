@@ -1,13 +1,15 @@
+/** @format */
+
 import React, { useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useHistory } from "react-router-dom"; // Changed from useNavigate to useHistory
 import "./admin.css";
 
 export default function AdminLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const navigate = useNavigate();
+  const history = useHistory(); // Changed from useNavigate to useHistory
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -27,7 +29,7 @@ export default function AdminLogin() {
 
       if (res.data.success) {
         localStorage.setItem("admin", JSON.stringify(res.data.admin));
-        navigate("/admin-dashboard");
+        history.push("/admin-dashboard"); // Changed from navigate to history.push
       } else {
         setError(res.data.message || "Login failed");
       }

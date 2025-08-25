@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useHistory } from "react-router-dom";
 import { Link } from "react-router-dom";
 import "./auth.css";
 
@@ -9,7 +9,7 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
-  const navigate = useNavigate();
+  const history = useHistory();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -22,7 +22,7 @@ export default function Login() {
       setMessage(res.data.message);
 
       if (res.data.status === "success") {
-        navigate("/home"); // redirect to Home page
+        history.push("/home"); // redirect to Home page
       }
     } catch (error) {
       setMessage("Error: " + error.message);

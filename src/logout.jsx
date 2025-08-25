@@ -1,10 +1,10 @@
 import React, { useEffect } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useHistory } from "react-router-dom";
 import "./auth.css";
 
 export default function Logout() {
-  const navigate = useNavigate();
+  const history = useHistory();
 
   useEffect(() => {
     const doLogout = async () => {
@@ -17,7 +17,7 @@ export default function Logout() {
 
         if (res.data.status === "success") {
           alert(res.data.message);
-          navigate("/"); // redirect to home
+          history.push("/"); // redirect to home
         } else {
           alert("Logout failed");
         }
@@ -27,7 +27,7 @@ export default function Logout() {
     };
 
     doLogout();
-  }, [navigate]);
+  }, [history]);
 
   return (
      <div className="auth-container">

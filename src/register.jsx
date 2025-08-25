@@ -1,14 +1,14 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { useNavigate, Link } from "react-router-dom"; 
-import "./auth.css"; // ✅ Fixed Link import
+import { useHistory, Link } from "react-router-dom"; // Changed from useNavigate to useHistory
+import "./auth.css";
 
 export default function Register() {
-  const [name, setName] = useState("");     // ✅ Fixed
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
-  const navigate = useNavigate();
+  const history = useHistory(); // Changed from useNavigate to useHistory
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -21,7 +21,7 @@ export default function Register() {
       setMessage(res.data.message);
 
       if (res.data.status === "success") {
-        navigate("/"); 
+        history.push("/"); // Changed from navigate("/") to history.push("/")
       }
     } catch (error) {
       setMessage("Registration failed: " + error.message);
